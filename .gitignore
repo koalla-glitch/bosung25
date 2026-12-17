@@ -1,0 +1,11 @@
+﻿# 인터넷에 올리는 파일만 허용 (사진 원본, APK, 도구, 원본 문서는 올리지 않음)
+*
+!.gitignore
+!index.html
+!manifest.json
+!sw.js
+!icon.svg
+!icon-192.png
+!icon-512.png
+!icon-maskable-512.png
+!apple-touch-icon.png

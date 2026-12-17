@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#f4efe4"/>
+  <rect x="96" y="96" width="320" height="320" rx="18" fill="none" stroke="#a8321f" stroke-width="18"/>
+  <text x="256" y="330" text-anchor="middle" font-family="'Noto Serif KR','Batang',serif" font-weight="900" font-size="220" fill="#a8321f">慶</text>
+</svg>
