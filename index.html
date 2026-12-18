@@ -26,6 +26,7 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0}
+  html{overflow-x:clip} /* 떠오르는 효과 중 잠깐 생기는 가로 흔들림 방지 */
   body{
     background:var(--paper); color:var(--ink); font-family:var(--sans);
     font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
@@ -702,7 +703,7 @@
 <script>
 /* ===== 내용 데이터: 보강할 때는 여기만 고치면 됩니다 ===== */
 const DATA = {
-  version: "v1.5 · 2026-12-18",
+  version: "v1.6 · 2026-12-19",
   me: 25,
   facts: [
     ["청주 淸州", "본관 · 단본 성씨"],
@@ -758,13 +759,17 @@ const DATA = {
       ]},
       { se:24, name:"경종호", hj:"慶鍾浩", birth:"1954-11-28",
         spouse:"이경희", spouseHj:"李敬姬", spouseBon:"慶州", spouseBirth:"1961-09-05", children:[
-        { se:25, name:"경현수", hj:"慶賢秀", sex:"子", birth:"1985-01-28" },
-        { se:25, name:"경정수", hj:"慶正秀", sex:"子", birth:"1989-02-14" }
+        { se:25, name:"경현수", hj:"慶賢秀", sex:"子", birth:"1985-01-28", spouse:"정아름", children:[
+          { se:26, name:"경도현", sex:"子" } ]},
+        { se:25, name:"경정수", hj:"慶正秀", sex:"子", birth:"1989-02-14", spouse:"김나영" }
       ]},
       { se:24, name:"경송호", hj:"慶松浩", birth:"1957-04-18",
         spouse:"민병준", spouseHj:"閔丙俊", spouseBirth:"1957-03-14", children:[
-        { se:25, name:"경영수", hj:"慶榮秀", sex:"女", birth:"1984-08-20" },
-        { se:25, name:"경화수", hj:"慶華秀", sex:"女", birth:"1986-11-14" }
+        { se:25, name:"경영수", hj:"慶榮秀", sex:"女", birth:"1984-08-20", spouse:"최규열", children:[
+          { se:26, name:"최연서", sex:"女", oe:true },
+          { se:26, name:"최연아", sex:"女", oe:true } ]},
+        { se:25, name:"경화수", hj:"慶華秀", sex:"女", birth:"1986-11-14", spouse:"방휘곤", children:[
+          { se:26, name:"방이담", sex:"女", oe:true } ]}
       ]},
       { se:24, name:"경주호", hj:"慶周浩", sex:"女", birth:"1960-08-31" },
       { se:24, name:"경장호", hj:"慶壯浩", birth:"1961-12-07",
@@ -983,11 +988,11 @@ function renderRoots(){
     const back = p.birth
       ? dateBlock("生", p.birth) + (p.death ? `<div class="bsep"></div>` + dateBlock("卒", p.death) : "")
         + (p.spouseBirth ? `<div class="bsep"></div><div class="bsp">配 ${esc(p.spouseHj || p.spouse)}</div>` + dateBlock("生", p.spouseBirth) : "")
-      : `<div class="bnone">生年月日<br>족보에서<br>확인 필요</div>`;
+      : `<div class="bnone">生年月日<br>${p.oe ? "아직<br>모름" : "족보에서<br>확인 필요"}</div>`;
     return `<div class="node flipper ${p.se === DATA.me ? "me" : ""} ${cls}" role="button" tabindex="0" aria-label="${esc(p.name)} 생일 보기">
       <div class="face front">
         ${p.sex ? `<span class="sex ${p.sex === "女" ? "f" : ""}">${p.sex}</span>` : ""}
-        <div class="s">${p.se}세 <span class="hanja">${charsOf(g) || ""}</span></div>
+        <div class="s">${p.oe ? `<span class="hanja">外孫</span> 외손` : `${p.se}세 <span class="hanja">${charsOf(g) || ""}</span>`}</div>
         <div class="nm">${hanjaName(p.name, p.hj, p.se)}</div>
         <div class="kr">${esc(p.name)}</div>
         ${spouseHTML(p)}
@@ -1005,8 +1010,9 @@ function renderRoots(){
         <div class="ft-no">${i + 1}</div>
         <div class="tree"><ul>${sub(c)}</ul></div>
       </div>`).join("")}</div>`;
-  const n25 = (function count(p){ return (p.se === DATA.me ? 1 : 0) + (p.children || []).reduce((a, c) => a + count(c), 0); })(DATA.family);
-  $("#treeNote").textContent = `조부 1분 · 부친 세대 ${DATA.family.children.length}분 · 우리 25세 ${n25}명`;
+  const count = (p, se) => (p.se === se ? 1 : 0) + (p.children || []).reduce((a, c) => a + count(c, se), 0);
+  const n25 = count(DATA.family, DATA.me), n26 = count(DATA.family, DATA.me + 1);
+  $("#treeNote").textContent = `조부 1분 · 부친 세대 ${DATA.family.children.length}분 · 우리 25세 ${n25}명` + (n26 ? ` · 다음 세대 ${n26}명` : "");
 }
 
 /* ===== 사진첩 ===== */
