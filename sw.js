@@ -1,5 +1,5 @@
 // 오프라인용 캐시. 내용을 고치면 CACHE 이름의 숫자를 올리세요.
-const CACHE = "bosung25-v22";
+const CACHE = "bosung25-v23";
 const FILES = ["./", "index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
