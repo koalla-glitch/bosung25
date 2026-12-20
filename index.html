@@ -703,7 +703,7 @@
 <script>
 /* ===== 내용 데이터: 보강할 때는 여기만 고치면 됩니다 ===== */
 const DATA = {
-  version: "v1.7 · 2026-12-19",
+  version: "v1.8 · 2026-12-20",
   me: 25,
   facts: [
     ["청주 淸州", "본관 · 단본 성씨"],
@@ -1064,9 +1064,18 @@ function renderGrid(){
 }
 
 function renderStack(){
-  const items = albumItems().slice(0, 6);
-  ALB.stackOrder = items.map((_, i) => i);
-  $("#stack").innerHTML = items.map((p, k) => `<div class="pc" data-k="${k}">${polaHTML(p, k)}</div>`).join("");
+  // 분류(폴더)마다 무작위로 섞은 뒤 한 장씩 돌아가며 뽑아, 모든 폴더 사진이 골고루 나오게 한다.
+  const all = albumItems();
+  const groups = {};
+  all.forEach((p, i) => (groups[p.tag || ""] ||= []).push(i));
+  const lists = Object.values(groups).map(g => g.sort(() => Math.random() - .5));
+  for(let i = lists.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [lists[i], lists[j]] = [lists[j], lists[i]]; }
+  const pick = [];
+  for(let r = 0; pick.length < Math.min(12, all.length); r++)
+    lists.forEach(g => { if(g[r] !== undefined && pick.length < 12) pick.push(g[r]); });
+  ALB.stackIdx = pick;                       // 카드 → 전체 목록에서의 번호
+  ALB.stackOrder = pick.map((_, i) => i);
+  $("#stack").innerHTML = pick.map((i, k) => `<div class="pc" data-k="${k}">${polaHTML(all[i], i)}</div>`).join("");
   layoutStack();
 }
 function layoutStack(){
@@ -1110,7 +1119,7 @@ function bindAlbum(){
     renderGrid();
   });
   $("#pgrid").addEventListener("click", e => { const c = e.target.closest(".pola"); if(c) lbOpen(+c.dataset.i); });
-  $("#stack").addEventListener("click", () => { ALB.filter === "전체" ? lbOpen(ALB.stackOrder[0]) : flipStack(); });
+  $("#stack").addEventListener("click", () => { ALB.filter === "전체" ? lbOpen(ALB.stackIdx[ALB.stackOrder[0]]) : flipStack(); });
   $("#stackNext").addEventListener("click", () => { flipStack(); startStack(); });
   $("#playAll").addEventListener("click", () => { lbOpen(0); lbPlay(); });
   $("#lbClose").addEventListener("click", lbClose);
