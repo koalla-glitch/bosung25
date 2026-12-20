@@ -712,7 +712,7 @@
 <script>
 /* ===== 내용 데이터: 보강할 때는 여기만 고치면 됩니다 ===== */
 const DATA = {
-  version: "v2.0 · 2026-12-20",
+  version: "v2.1 · 2026-12-20",
   me: 25,
   facts: [
     ["청주 淸州", "본관 · 단본 성씨"],
@@ -1332,10 +1332,11 @@ renderBell();
 
 // 앱을 열면 알림창에 남아 있는 우리 앱 알림과 아이콘 위 점(배지)을 지운다.
 function clearNotices(){
-  if("serviceWorker" in navigator) navigator.serviceWorker.getRegistration().then(r => r && r.getNotifications().then(ns => ns.forEach(n => n.close()))).catch(() => {});
+  // ready: 새 버전 서비스워커가 켜질 때까지 기다린 뒤, 그 알림을 모두 닫는다
+  if("serviceWorker" in navigator) navigator.serviceWorker.ready.then(r => r.getNotifications()).then(ns => ns.forEach(n => n.close())).catch(() => {});
   if(navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
 }
-clearNotices();
+clearNotices(); setTimeout(clearNotices, 3000);
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") clearNotices(); });
 
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
