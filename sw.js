@@ -1,5 +1,5 @@
 // 오프라인용 캐시. 내용을 고치면 CACHE 이름의 숫자를 올리세요.
-const CACHE = "bosung25-v21";
+const CACHE = "bosung25-v22";
 const FILES = ["./", "index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -39,7 +39,8 @@ self.addEventListener("notificationclick", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    fetch(e.request).then(res => {
+    // 우리 파일은 휴대폰 임시 저장본을 건너뛰고 서버에 바뀌었는지 물어본다(GitHub Pages는 10분간 옛 파일을 줄 수 있음).
+    fetch(e.request, new URL(e.request.url).origin === location.origin ? { cache: "no-cache" } : {}).then(res => {
       if (res.ok && new URL(e.request.url).origin === location.origin) {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy));
