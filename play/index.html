@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>추억의 골목놀이</title><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#f4efe4"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<title>4대가 즐기는 전통게임</title><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#f4efe4"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <style>
 :root{--bg:#f4f1e8;--card:#fffdf8;--tx:#1e2a24;--mut:#575f58;--pri:#203B34;--acc:#ffc400;--bd:#e3dccb;--red:#b8323f;--grn:#1b8a5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1224;--card:#161d36;--tx:#eef1fa;--mut:#9aa3bd;--bd:#26304f;--pri:#ffc400}}
@@ -259,7 +259,7 @@ clip-path:polygon(0 3%,4% 1%,9% 2.5%,13% 0,20% 1.8%,27% .5%,31% 2.8%,36% 1%,44% 
 .gyl p.on{background:rgba(214,150,40,.32);color:#2e1c0c;font-weight:800;box-shadow:0 0 0 2px rgba(180,110,30,.25)}
 .cmo{display:none}@media (hover:hover) and (pointer:fine){.cmo{display:block;align-self:center;flex:0 0 auto;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--line,#ccc);background:var(--card,#fff);color:var(--mut,#666);font-size:18px;line-height:1;cursor:pointer;opacity:0;transition:opacity .15s}.bw:hover .cmo,.cmo:focus-visible{opacity:1}.cmo:hover{background:#ffe14a;color:#222}}
 .gmh{text-align:center;margin:4px 0 12px}.gmh b{font-size:22px}.gmh p{margin:6px 0 0;color:var(--mut);line-height:1.5}
-.gmcard{display:block;width:100%;text-align:center;background:#ffd84a;border:4px solid #1a1a1a;border-radius:14px;padding:18px 12px;color:#1a1a1a;box-shadow:0 5px 0 #1a1a1a;cursor:pointer}
+.gmcard{display:block;width:100%;margin-top:14px;text-align:center;background:#ffd84a;border:4px solid #1a1a1a;border-radius:14px;padding:18px 12px;color:#1a1a1a;box-shadow:0 5px 0 #1a1a1a;cursor:pointer}
 .gmt{display:block;font:900 40px/1.1 'Jua','Black Han Sans','Malgun Gothic','Apple SD Gothic Neo',sans-serif;letter-spacing:1px;-webkit-text-stroke:1.5px #1a1a1a;text-shadow:2px 3px 0 #fff}.gmt em{font-style:normal}
 .gmsub{display:block;margin:10px 0 12px;font-size:15px;font-weight:700;line-height:1.5}
 .gmgo{display:inline-block;background:#1a1a1a;color:#ffd84a;border-radius:999px;padding:10px 22px;font-size:17px;font-weight:800}
@@ -686,8 +686,10 @@ const gmLeave=()=>{if(G.net){const id=G.net.id;if(G.net.state!=='end')updateDoc(
  if(G.on.room){G.on.room();G.on.room=null}G.net=null;G.wait=null;G.me=0;gmSetB(gmPref());Object.assign(G,{pos:[0,0],tp:[null,null],turn:0,busy:false,win:-1,pop:null,seq:0,msg:''});G.nm=[gmMyName(),gmCp()]};
 const gmView=()=>gmTr(gmView0()),gmView0=()=>{if(G.open==='tt'&&gmOn('tt'))return ttView();if(G.open==='marble'&&gmOn('marble'))return mbView();if(G.open==='quiz'&&gmOn('quiz'))return qzView();if(G.open==='gonu'&&gmOn('gonu'))return gnView();if(G.open==='bom'&&gmOn('bom'))return bmView();if(G.open==='omok'&&gmOn('omok'))return omView();if(G.open==='yut'&&gmOn('yut'))return ytView();if(G.open==='ttakji'&&gmOn('ttakji'))return tjView();if(G.open==='gonggi'&&gmOn('gonggi'))return ggView();if(G.open==='yeon'&&gmOn('yeon'))return ktView();if(G.open==='ojing'&&gmOn('ojing'))return ojView();if(G.open==='gomu'&&gmOn('gomu'))return guView();if(G.open&&(G.open!==true||(!gmOn('snake')&&!G.net)))G.open=false;
  if(!G.net&&!G.wait&&!G.busy&&GM_B!==gmPref()&&!G.pos[0]&&!G.pos[1])gmSetB(gmPref());
- if(!G.open)return `<div class="gmh"><b>🏘️ 추억의 골목놀이</b><p>어릴 적 골목길에서 하던 놀이를 휴대폰으로 다시 해 봐요.</p>${gmRival().length?`<p class="mut" style="font-size:13px">${gmSideNm()==='여자반'?'👧':'👦'} 상대는 ${gmSideNm()} 친구 가운데 아무나 뽑혀요. 이름만 빌린 것이고, 실제로 두는 것은 휴대폰이에요.</p>`:''}${S.sup?'<p class="mut" style="font-size:13px">🔑 총괄 관리자에게는 숨긴 놀이도 보여요. 아래 단추로 회원에게 보일지 정하세요.</p>':''}</div>
+ if(!G.open)return `<div class="gmh"><b>🏘️ 4대가 즐기는 전통게임</b><p>어릴 적 골목길에서 하던 놀이를 휴대폰으로 다시 해 봐요.</p>${gmRival().length?`<p class="mut" style="font-size:13px">${gmSideNm()==='여자반'?'👧':'👦'} 상대는 ${gmSideNm()} 친구 가운데 아무나 뽑혀요. 이름만 빌린 것이고, 실제로 두는 것은 휴대폰이에요.</p>`:''}${S.sup?'<p class="mut" style="font-size:13px">🔑 총괄 관리자에게는 숨긴 놀이도 보여요. 아래 단추로 회원에게 보일지 정하세요.</p>':''}</div>
  ${gmAny()?'':'<p class="gmnone">아직 열린 놀이는 없어요.<br>아래 놀이들이 하나씩 열릴 거예요!</p>'}
+ ${gmOn('gomu')?`<div class="gmcard gucard"><span class="gmt"><em style="color:#e2452b">고</em><em style="color:#1f6fd0">무</em><em style="color:#2e8b3f">줄</em><em style="color:#d96a00">놀</em><em style="color:#7a3fb0">이</em></span><span class="gmsub">노래에 맞춰 폴짝폴짝, 발목에서 머리 위까지</span>
+ <button class="gmgo" data-gm="gomu">🎵 고무줄 넘기</button></div>${S.sup?`<button class="gmvis${gmShown('gomu')?'':' off'}" data-gmvis="gomu">${gmShown('gomu')?'👀 회원에게 보이는 중 · 누르면 숨겨요':'🙈 회원에게 숨김 · 누르면 보여요'}</button>`:''}`:''}
  ${gmOn('snake')?`<div class="gmcard"><span class="gmt"><em style="color:#e2252b">뱀</em><em style="color:#2e8b2e">주</em><em style="color:#1f6fd0">사</em><em style="color:#e07a00">위</em><em style="color:#8a3fb5">놀이</em></span><span class="gmsub">뱀에 물리면 내려가고, ${GM_B?'고속도로':'사다리'}를 타면 올라가요</span>
  ${gmBdSeg()} <button class="gmgo" data-gm="snake">🤖 컴퓨터와 한 판</button>
 </div>${S.sup?`<button class="gmvis${gmShown('snake')?'':' off'}" data-gmvis="snake">${gmShown('snake')?'👀 회원에게 보이는 중 · 누르면 숨겨요':'🙈 회원에게 숨김 · 누르면 보여요'}</button>`:''}`:''}
@@ -713,11 +715,9 @@ const gmView=()=>gmTr(gmView0()),gmView0=()=>{if(G.open==='tt'&&gmOn('tt'))retur
  <button class="gmgo" data-gm="yeons">🌤️ 혼자 띄우기</button><button class="gmgo" data-gm="yeond">⚔️ 컴퓨터와 연싸움</button></div>${S.sup?`<button class="gmvis${gmShown('yeon')?'':' off'}" data-gmvis="yeon">${gmShown('yeon')?'👀 회원에게 보이는 중 · 누르면 숨겨요':'🙈 회원에게 숨김 · 누르면 보여요'}</button>`:''}`:''}
  ${gmOn('ojing')?`<div class="gmcard ojcard"><span class="gmt"><em style="color:#c62828">오</em><em style="color:#1f6fd0">징</em><em style="color:#2e8b3f">어</em> <em style="color:#d96a00">가</em><em style="color:#7a3fb0">이</em><em style="color:#c62828">생</em></span><span class="gmsub">깽깽이로 강을 건너 “만세!”</span>
  <button class="gmgo" data-gm="ojing">🤖 컴퓨터와 한 판</button><button class="gmgo" data-gm="ojingt">👫 한 휴대폰으로 둘이서</button></div>${S.sup?`<button class="gmvis${gmShown('ojing')?'':' off'}" data-gmvis="ojing">${gmShown('ojing')?'👀 회원에게 보이는 중 · 누르면 숨겨요':'🙈 회원에게 숨김 · 누르면 보여요'}</button>`:''}`:''}
- ${gmOn('gomu')?`<div class="gmcard gucard"><span class="gmt"><em style="color:#e2452b">고</em><em style="color:#1f6fd0">무</em><em style="color:#2e8b3f">줄</em><em style="color:#d96a00">놀</em><em style="color:#7a3fb0">이</em></span><span class="gmsub">노래에 맞춰 폴짝폴짝, 발목에서 머리 위까지</span>
- <button class="gmgo" data-gm="gomu">🎵 고무줄 넘기</button></div>${S.sup?`<button class="gmvis${gmShown('gomu')?'':' off'}" data-gmvis="gomu">${gmShown('gomu')?'👀 회원에게 보이는 중 · 누르면 숨겨요':'🙈 회원에게 숨김 · 누르면 보여요'}</button>`:''}`:''}
  ${GM_ALL.some(([k])=>!gmOn(k))?`<p class="gmsoonh">🚧 곧 나와요</p><div class="gmsoon">${GM_ALL.filter(([k])=>!gmOn(k)).map(([k,n,ic,ds])=>`<span><i>${ic}</i>${n}<small>${ds}</small><em>곧 나와요</em></span>`).join('')}</div>`:''}`;
  if(!G.net)G.nm=[gmMyName(),gmCp()];if(!G.msg)G.msg=G.net?(G.turn===G.me?'내 차례예요. 주사위를 던지세요!':`${G.nm[G.turn]}님 차례예요`):'내 차례예요. 주사위를 던지세요!';
- return `<div class="gmtop"><button class="sec" data-gm="list">← ${G.net?'그만하고 나가기':'골목놀이'}</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
+ return `<div class="gmtop"><button class="sec" data-gm="list">← ${G.net?'그만하고 나가기':'전통게임'}</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
  ${G.net?'':gmBdSeg()+(S.sup?`<button class="gmvis${gmShown('snakeold')?'':' off'}" data-gmvis="snakeold" style="margin:0 0 8px">${gmShown('snakeold')?'👀 옛날 판: 회원에게 보이는 중 · 누르면 숨겨요':'🙈 옛날 판: 회원에게 숨김 · 누르면 보여요'}</button>`:'')+gmLvHtml('snake')}${G.net?`<div class="gmvs">👫 <b style="color:${GM_PC[0]}">${H(G.nm[0])}</b> 대 <b style="color:${GM_PC[1]}">${H(G.nm[1])}</b> — 친구와 함께</div>`:''}
  <div class="gmbn"><span class="gmt"><em style="color:#e2252b">뱀</em><em style="color:#2e8b2e">주</em><em style="color:#1f6fd0">사</em><em style="color:#e07a00">위</em><em style="color:#8a3fb5">놀이</em></span><small>값 50원</small></div>
  <div class="gmbw"><canvas id="gmc"></canvas><div id="gmp" class="${G.pop&&G.pop.k||''}"${G.pop?` style="background:${G.pop.c}"`:' hidden'}>${G.pop?G.pop.t:''}</div></div>
@@ -877,7 +877,7 @@ const ttAI=async()=>{TT.busy=true;ttBtn();gmSay('컴퓨터가 어디로 튕길�
  if(TT.turn===1&&!TT.over&&!TT.busy){TT.busy=true;TT.path=[];await ttEnd(1,300)}};
 const ttBtn=()=>{const b=document.getElementById('ttn');if(b)b.hidden=!TT.over;const c=document.getElementById('ttc');if(c)c.style.cursor=TT.turn===0&&!TT.busy&&!TT.over?'grab':'default'};
 const ttView=()=>{if(!TT.own)ttNew();TT.nm[0]=gmMyName();
- return `<div class="gmtop"><button class="sec" data-gm="list">← 골목놀이</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
+ return `<div class="gmtop"><button class="sec" data-gm="list">← 전통게임</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
  ${gmLvHtml('tt')}<div class="ttbn"><span class="gmt"><em style="color:#7a4a1e">땅</em><em style="color:#e2252b">따</em><em style="color:#2f6fd6">먹</em><em style="color:#3d8b2f">기</em></span><small>돌 세 번 튕기기</small></div>
  <div class="gmbw ttbw"><canvas id="ttc"></canvas><div id="gmp"${G.pop?` style="background:${G.pop.c}"`:' hidden'}>${G.pop?G.pop.t:''}</div></div>
  <div class="gmpl" id="ttpl"></div>
@@ -958,7 +958,7 @@ const mbDraw=()=>{const cv=document.getElementById('mbc');if(!cv||!MB.sh)return;
   if(m.king&&MB.st==='aim'&&!MB.drag){g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=3;g.beginPath();g.arc(p.x,p.y,r+7,0,7);g.stroke()}g.restore()});
  MB.pt.forEach(q=>{const p=mbP(q.x,q.z);g.globalAlpha=q.l;g.fillStyle=q.c;g.beginPath();g.arc(p.x,p.y,q.r*p.k,0,7);g.fill()});g.globalAlpha=1};
 const mbUI=()=>{const e=document.getElementById('mbpl');if(!e)return;e.innerHTML=[0,1].map(p=>`<span class="${MB.pl===p&&MB.st!=='over'?'on':''}" style="--c:${MB_KING[p][0]}">● ${H(MB.nm[p])} <b>${MB.sc[p]}개</b></span>`).join(`<i>남은 구슬 ${mbLeft().length}</i>`);const n=document.getElementById('mbn');if(n)n.hidden=MB.st!=='over'};
-const mbView=()=>{if(!MB.sh)mbNew(MB.two);if(!MB.two)MB.nm[0]=gmMyName();return `<div class="gmtop"><button class="sec" data-gm="list">← 골목놀이</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
+const mbView=()=>{if(!MB.sh)mbNew(MB.two);if(!MB.two)MB.nm[0]=gmMyName();return `<div class="gmtop"><button class="sec" data-gm="list">← 전통게임</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
  ${gmLvHtml('marble')}<div class="mbpl" id="mbpl"></div>
  <div class="gmbw mbw"><canvas id="mbc"></canvas><div id="gmp"${G.pop?` style="background:${G.pop.c}"`:' hidden'}>${G.pop?G.pop.t:''}</div></div>
  <p id="gms" class="ttmsg">${G.msg||''}</p>
@@ -985,7 +985,7 @@ const qzPick=n=>{const q=QZ.L&&QZ.L[QZ.i];if(!q||q.pick!==null)return;q.pick=n;c
  const b=document.getElementById('qznx');if(b)b.scrollIntoView({block:'nearest',behavior:'smooth'})};
 const qzNext=()=>{const q=QZ.L[QZ.i];if(q.pick===null)return;if(QZ.i<QZ.L.length-1){QZ.i++;QZ.left=QZ_T[QZ.lv-1]}else{QZ.over=true;const b=qzJ('qzbest',{});QZ.rec=QZ.s>(b[QZ.lv]||0);if(QZ.rec){b[QZ.lv]=QZ.s;ls.s('qzbest',JSON.stringify(b))}if(QZ.s>=70)[523,659,784,1047].forEach((f,i)=>setTimeout(()=>gmBeep(f,.22,'triangle',.09),i*150))}render();scrollTo(0,0)};
 setInterval(()=>{const e=document.getElementById('qzt');if(!e||document.hidden||!QZ.L||QZ.over)return;const q=QZ.L[QZ.i];if(!q||q.pick!==null||!QZ_T[QZ.lv-1])return;QZ.left--;if(QZ.left<=0){qzPick(-1);return}e.textContent=`⏱ ${QZ.left}초`;e.classList.toggle('hot',QZ.left<=5)},1000);
-const qzView=()=>{const top=`<div class="gmtop"><button class="sec" data-gm="list">← 골목놀이</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>${gmLvHtml('quiz')}`;
+const qzView=()=>{const top=`<div class="gmtop"><button class="sec" data-gm="list">← 전통게임</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>${gmLvHtml('quiz')}`;
  if(!QZ.L)return top+(QZ.err?'<div class="card" style="text-align:center"><p>문제를 불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.</p><button data-gm="qznew">다시 해 보기</button></div>':'<div class="card">문제를 불러오는 중…</div>');
  const best=qzJ('qzbest',{})[QZ.lv]||0,N=QZ.L.length;
  if(QZ.over){const s=QZ.s,w=QZ.L.filter(q=>q.a[q.pick]!==q.ans);return top+`<div class="card qzr"><div class="qzm">${s===100?'🏆':s>=70?'🥇':s>=40?'🥈':'🌷'}</div><div class="qzs">${s}점</div><p>${s===100?'와! 모두 맞히셨어요. 대단합니다!':s>=70?'추억을 많이 간직하고 계시네요!':s>=40?'잘하셨어요. 한 번 더 하면 더 오를 거예요.':'함께 떠올려 보는 즐거움이 최고지요!'}</p><p class="mut">${N}문제 중 ${s/10}개 맞힘 · ${QZ.lv}단계 최고 ${best}점${QZ.rec?' 🎉 새 기록!':''}</p><button data-gm="qznew" style="width:100%;font-size:18px;padding:14px">🔄 새 문제 풀기</button></div>${w.length?`<div class="card"><b>📖 다시 보는 문제</b>${w.map(q=>`<div class="qzw"><p>${H(q.q)}</p><b>${H(q.ans)}</b><small>${H(q.e)}</small></div>`).join('')}</div>`:''}`}
@@ -1076,7 +1076,7 @@ const gnUI=()=>{const e=document.getElementById('gnb');if(!e||!GN.s)return;const
  document.getElementById('gnpl').innerHTML=[0,1].map(p=>`<span class="${GN.t===p&&GN.st!=='over'?'on':''}" style="--c:#e07a00">${p?'⚫':'⚪'} ${H(GN.nm[p])}${GN.k==='l'||(c&&GN.mv)?` <b>${n[p]}개</b>`:c?` <b>놓을 돌 ${GN.s.filter(m=>m.p===p&&m.hand).length}</b>`:''}</span>`).join('');
  {const e=document.getElementById('gnh');e.hidden=lv>2||GN.st==='over';e.disabled=!gnMine()}document.getElementById('gnn').hidden=GN.st!=='over'};
 const gnView=()=>{if(!GN.s)gnNew(GN.k,GN.two);if(!GN.two)GN.nm[0]=gmMyName();const B=GNB[GN.k],w=GN.k==='w',seg=(v,on,t)=>`<button class="sec${on?' on':''}" data-gm="${v}" aria-pressed="${on}">${t}</button>`;
- return `<div class="gmtop"><button class="sec" data-gm="list">← 골목놀이</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
+ return `<div class="gmtop"><button class="sec" data-gm="list">← 전통게임</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
  <div class="gnseg">${seg('gonup',GN.k==='h','호박고누')}${seg('gonuw',w,'우물고누')}</div><div class="gnseg">${seg('gonul',GN.k==='l','줄고누')}${seg('gonuc',GN.k==='c','참고누')}</div><div class="gnseg">${seg('gonu1',!GN.two,'🤖 컴퓨터와')}${seg('gonu2',GN.two,'👫 둘이서')}</div>
  ${GN.two?'':gmLvHtml('gonu')}<div class="mbpl" id="gnpl"></div>
  <div class="gmbw gnw"><svg id="gnb" viewBox="0 0 400 410" role="img" aria-label="${B.name} 말판"><defs><radialGradient id="gng0" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#ece6da"/><stop offset="1" stop-color="#a89f8e"/></radialGradient><radialGradient id="gng1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8a8f98"/><stop offset=".5" stop-color="#3a3f47"/><stop offset="1" stop-color="#14171c"/></radialGradient></defs>
@@ -1141,7 +1141,7 @@ const bmDraw=()=>{const cv=document.getElementById('bmc');if(!cv||!BM.m)return;c
   if(m.p===BM.t&&bmMine()&&!BM.drag){g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.arc(x,y,r+6,0,7);g.stroke()}if(m.tiger){g.font='30px sans-serif';g.fillText('🐯',x,y-r-8)}})};
 const bmUI=()=>{const e=document.getElementById('bmpl');if(!e)return;e.innerHTML=BM.m.map(m=>`<span class="${BM.t===m.p&&BM.st!=='over'?'on':''}" style="--c:${MB_KING[m.p][0]}"><em style="color:${MB_KING[m.p][0]}">●</em> ${H(BM.nm[m.p])} <b>${m.tiger?'🐯 범':`${Math.floor(m.step/10)}년`}</b><i class="bmp"><u style="width:${m.tiger?100:m.step%10*10}%;background:${MB_KING[m.p][0]}"></u></i></span>`).join('');const n=document.getElementById('bmn');if(n)n.hidden=BM.st!=='over'};
 const bmView=()=>{if(!BM.m)bmNew(BM.two,BM.yr);if(!BM.two)BM.nm[0]=gmMyName();const seg=(v,on,t)=>`<button class="sec${on?' on':''}" data-gm="${v}" aria-pressed="${on}">${t}</button>`;
- return `<div class="gmtop"><button class="sec" data-gm="list">← 골목놀이</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
+ return `<div class="gmtop"><button class="sec" data-gm="list">← 전통게임</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
  <div class="gnseg">${seg('bom1',!BM.two,'🤖 컴퓨터와')}${seg('bom2',BM.two,'👫 둘이서')}</div><div class="gnseg">${[1,2,3].map(y=>seg('bomy'+y,BM.yr===y,y+'년 내기')).join('')}</div>
  ${gmLvHtml('bom')}<div class="mbpl" id="bmpl"></div>
  <div class="gmbw mbw bmw"><canvas id="bmc"></canvas><div id="gmp"${G.pop?` style="background:${G.pop.c}"`:' hidden'}>${G.pop?G.pop.t:''}</div></div>
@@ -1195,7 +1195,7 @@ const omUI=()=>{const e=document.getElementById('omb');if(!e||!OM.b)return;const
  document.getElementById('oms').innerHTML=h;document.getElementById('ompl').innerHTML=[0,1].map(p=>`<span class="${OM.t===p&&OM.st!=='over'?'on':''}" style="--c:#e07a00">${omInk(p)?'⚪':'⚫'} ${H(OM.nm[p])}</span>`).join('');
  const q=document.getElementById('omh'),u=document.getElementById('omu');q.hidden=lv>2||OM.st==='over';q.disabled=!omMine();u.disabled=!(omMine()||OM.st==='over')||!OM.h.length;document.getElementById('omn').hidden=OM.st!=='over'};
 const omView=()=>{if(!OM.b)omNew(OM.two);if(!OM.two)OM.nm[0]=gmMyName();const seg=(v,on,t)=>`<button class="sec${on?' on':''}" data-gm="${v}" aria-pressed="${on}">${t}</button>`,z=20+(OM_N-1)*30;let ln='';for(let i=0;i<OM_N;i++){const q=20+i*30;ln+=`M20 ${q}H${z}M${q} 20V${z}`}
- return `<div class="gmtop"><button class="sec" data-gm="list">← 골목놀이</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
+ return `<div class="gmtop"><button class="sec" data-gm="list">← 전통게임</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>
  <div class="gnseg">${seg('omok1',!OM.two,'🤖 컴퓨터와')}${seg('omok2',OM.two,'👫 둘이서')}</div>
  ${OM.two?'':gmLvHtml('omok')}<div class="mbpl" id="ompl"></div>
  <div class="gmbw gnw omw"><svg id="omb" viewBox="0 0 400 400" role="img" aria-label="오목판"><defs><radialGradient id="omg0" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8a8f98"/><stop offset=".45" stop-color="#33373e"/><stop offset="1" stop-color="#0d0f12"/></radialGradient><radialGradient id="omg1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#f1ece1"/><stop offset="1" stop-color="#b5ac9a"/></radialGradient></defs><path d="${ln}" stroke="#5a3c1a" stroke-width="1.6" fill="none" stroke-linecap="square"/>${[[3,3],[9,3],[6,6],[3,9],[9,9]].map(([x,y])=>`<circle cx="${20+x*30}" cy="${20+y*30}" r="4" fill="#5a3c1a"/>`).join('')}<g id="oms"></g></svg>
@@ -1204,7 +1204,7 @@ const omView=()=>{if(!OM.b)omNew(OM.two);if(!OM.two)OM.nm[0]=gmMyName();const se
  <button id="omn" data-gm="omokn" style="width:100%;font-size:18px;padding:14px"${OM.st==='over'?'':' hidden'}>🔄 새 판</button><div class="gnseg" style="margin-top:8px"><button id="omu" class="sec" data-gm="omoku">↩️ 한 수 무르기</button><button id="omh" class="sec" data-gm="omokh" hidden>💡 훈수 보기</button></div>
  <p class="mut gmrule">하는 법: 번갈아 한 알씩 놓아 가로·세로·비스듬히 <b>다섯 알을 먼저 이으면</b> 이겨요. 둘 자리를 한 번 누르면 흐리게 보이고, <b>같은 자리를 한 번 더 누르면</b> 두어져요. 양쪽이 트인 셋을 한꺼번에 두 개 만드는 <b>쌍삼</b>은 못 둬요. 검은 돌이 먼저 두고, 새 판마다 순서가 바뀌어요.</p>`};
 const omAfter=()=>{const e=document.getElementById('omb');if(!e)return;omUI();e.onclick=v=>{const r=e.getBoundingClientRect(),x=Math.round(((v.clientX-r.left)/r.width*400-20)/30),y=Math.round(((v.clientY-r.top)/r.height*400-20)/30);if(x>=0&&y>=0&&x<OM_N&&y<OM_N)omTap(y*OM_N+x)}};
-const gmTop=()=>`<div class="gmtop"><button class="sec" data-gm="list">← 골목놀이</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>`,
+const gmTop=()=>`<div class="gmtop"><button class="sec" data-gm="list">← 전통게임</button><button class="sec" data-gm="snd">${G.snd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>`,
  gmSeg=L=>`<div class="gnseg">${L.map(([v,on,t])=>`<button class="sec${on?' on':''}" data-gm="${v}" aria-pressed="${!!on}">${t}</button>`).join('')}</div>`,
  gmPopBox=()=>`<div id="gmp"${G.pop?` style="background:${G.pop.c}"`:' hidden'}>${G.pop?G.pop.t:''}</div>`,GM_C2=['#0277bd','#c62828'],
  gmTune=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>gmBeep(f,.22,'triangle',.1),i*150));
